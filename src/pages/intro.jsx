@@ -33,11 +33,12 @@ export default function Intro(props) {
 								<h3 class="news-title" data-new={news.item.isNew? 'SINCE LAST VISIT' : null}>{news.item.title}</h3>
 								<div class="news-header-edge"/>
 							</header>
+							<img class="news-image" src={news.item.enclosure}/>
 							<div class="news-article">
 								<p class="news-content" dangerouslySetInnerHTML={{ __html: news.item.snippet || news.item.description }}/>
 								<a class="read-more external-link" target="_blank" rel="noreferrer" href={news.item.link}>Read More</a>
 								<p class="news-meta">
-									NEWS POSTED <time class="news-pubdate" dateTime={news.item.pubDate.toJSON()}>{news.item.pubDate.toLocaleDateString(navigator.languages, { dateStyle: 'full' })}</time> by <address class="news-author">{news.item.author}</address>
+									NEWS POSTED <time class="news-pubdate" dateTime={news.item.pubDate.toJSON()}>{news.item.pubDate.toLocaleDateString(navigator.languages, { dateStyle: 'full' })}</time> {news.item.author && <>by <address class="news-author">{news.item.author}</address></>}
 								</p>
 								{/* <address class="news-author">{news.item.author}</address>
 								<time class="news-pubdate" dateTime={news.item.pubDate.toJSON()}>{news.item.pubDate.toLocaleDateString()}</time> */}

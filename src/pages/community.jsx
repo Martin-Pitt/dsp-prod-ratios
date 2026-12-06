@@ -76,6 +76,16 @@ export default function Community(props) {
 					].map(link => <Link {...link}/>)}
 				</ul>
 				
+				<h2>Resources</h2>
+				<ul class="links">
+					{[
+						{
+							name: 'A somewhat complete overview of single production step designs',
+							href: 'https://www.reddit.com/r/Dyson_Sphere_Program/comments/1al22a3/a_somewhat_complete_overview_of_single_production/',
+						},
+					].map(link => <Link {...link}/>)}
+				</ul>
+				
 				<h2>Tools</h2>
 				<ul class="links">
 					{[
@@ -100,13 +110,13 @@ export default function Community(props) {
 							href: 'https://eurydia.github.io/project-dsp-calculator/',
 						},
 						{
+							name: 'DSP Mall Analyzer (Beta)',
+							href: 'https://dsp-mall-analyzer-beta.netlify.app/',
+						},
+						{
 							// name: 'tohalukmanhakim\'s Dyson Sphere Program Helper (Veins Utilisation &amp; Logistics Carrier Engine stats)',
 							name: 'Dyson Sphere Program Helper (VU & Logi speed calc)',
 							href: 'https://tohalukmanhakim.github.io/dyson-sphere-program-helper/',
-						},
-						{
-							name: 'DSP Mall Analyzer (Beta)',
-							href: 'https://dsp-mall-analyzer-beta.netlify.app/',
 						},
 						{
 							name: 'DSP Blueprint Editor',

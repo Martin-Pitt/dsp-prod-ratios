@@ -275,7 +275,14 @@
 	
 	main.intro .news-content {
 		grid-area: content;
-		font: 400 16px/1.4 Saira, sans-serif;
+		font: 400 16px/1.4 Saira, sans-serif;	
+		
+		img { max-width: 100%; }
+		
+		.bb_paragraph { min-height: 1lh; margin: .5em 0; }
+		:is(.bb_h1, .bb_h2, .bb_h3) { font-weight: 700; line-height: 1.25; }
+		.bb_h2 { font-size: 34px; }
+		.bb_h3 { font-size: 22px; }
 	}
 	
 	main.intro .is-snippet .news-content {

@@ -90,6 +90,7 @@ localStorage.setItem('last-visit', new Date());
 	
 	// Clean the description
 	content.item.description = content.item.description.trim().replaceAll(/(<br>)*?$/gm, '');
+	content.item.description = content.item.description.replaceAll(/\\\[/g, '[');
 	
 	// Create a snippet preview from the description
 	let paragraphs = content.item.description.split('<br>');

@@ -288,12 +288,19 @@
 		grid-area: content;
 		font: 400 16px/1.4 Saira, sans-serif;	
 		
-		img { max-width: 100%; }
+		img, video { max-width: 100%; }
+		iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
 		
-		.bb_paragraph { min-height: 1lh; margin: .5em 0; }
-		:is(.bb_h1, .bb_h2, .bb_h3) { font-weight: 700; line-height: 1.25; }
-		.bb_h2 { font-size: 34px; }
-		.bb_h3 { font-size: 22px; }
+		p { min-height: 1lh; margin: .5em 0; }
+		:is(h1, h2, h3, h4, h5) { font-weight: 700; line-height: 1.25; margin: .75em 0 .5em; }
+		h1 { font-size: 40px; }
+		h2 { font-size: 34px; }
+		h3 { font-size: 22px; }
+		:is(ul, ol) { margin: .5em 0; padding-left: 1.5em; }
+		li > p { margin: .25em 0; }
+		blockquote { margin: .5em 0; padding-left: 1em; border-left: 2px solid lch(100 0 0 / 0.3); }
+		.spoiler { background: currentColor; }
+		.spoiler:hover { background: none; }
 	}
 	
 	main.intro .is-snippet .news-content {

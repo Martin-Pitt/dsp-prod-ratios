@@ -25,7 +25,7 @@ export default function Intro(props) {
 				
 				<article
 					class={classNames('news', { 'is-loading': !news, 'is-snippet': news?.item.snippet, 'is-new': news?.item.isNew })}
-					style={{ '--image': news && `url("${news.item?.titleImage}")` }}
+					style={{ '--image': news?.item?.titleImage && `url("${news.item.titleImage}")` }}
 				>
 					{news? (
 						<>
@@ -35,7 +35,7 @@ export default function Intro(props) {
 							</header>
 							<img class="news-image" src={news.item.enclosure}/>
 							<div class="news-article">
-								<p class="news-content" dangerouslySetInnerHTML={{ __html: news.item.snippet || news.item.description }}/>
+								<div class="news-content" dangerouslySetInnerHTML={{ __html: news.item.snippet || news.item.description }}/>
 								<a class="read-more external-link" target="_blank" rel="noreferrer" href={news.item.link}>Read More</a>
 								<p class="news-meta">
 									NEWS POSTED <time class="news-pubdate" dateTime={news.item.pubDate.toJSON()}>{news.item.pubDate.toLocaleDateString(navigator.languages, { dateStyle: 'full' })}</time> {news.item.author && <>by <address class="news-author">{news.item.author}</address></>}
@@ -161,7 +161,7 @@ export default function Intro(props) {
 					DSP Ratios is meant to be mobile friendly, so you can use it on your phone while playing.
 				</p>
 				<p class="credits">
-					Handmade with 💜 by Nexii  |  2023–2024<br/>
+					Handmade with 💜 by Nexii  |  2023–2024  |  Extra fixes + Claude to fix help fix the steam news parser in 2026<br/>
 					<br/>
 					Data and assets from Dyson Sphere Program are the intellectual property of Youthcat Studio.<br/>
 					Additional assets obtained through The Noun Project with a Royalty-Free License.

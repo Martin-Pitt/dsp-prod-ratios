@@ -88,22 +88,26 @@ localStorage.setItem('last-visit', new Date());
 	// Convert pubData to Date
 	content.item.pubDate = new Date(content.item.pubDate);
 	
-	// Clean the description
-	content.item.description = content.item.description.trim().replaceAll(/(<br>)*?$/gm, '');
-	content.item.description = content.item.description.replaceAll(/\\\[/g, '[');
-	
-	// Create a snippet preview from the description
-	let paragraphs = content.item.description.split('<br>');
+	if(content.item.updated) content.item.updated = new Date(content.item.updated);
+
+	// Create a snippet preview from the leading blocks of the description
+	let template = document.createElement('template');
+	template.innerHTML = content.item.description;
+	let blocks = [...template.content.childNodes];
 	let snippet = [], length = 0;
-	while(length < 200)
+	while(length < 200 && blocks.length)
 	{
-		let paragraph = paragraphs.shift();
-		length += paragraph.length;
-		snippet.push(paragraph);
+		let block = blocks.shift();
+		snippet.push(block);
+		// Media takes up a lot of room, count it as a full snippet's worth
+		let isMedia = block.nodeType === Node.ELEMENT_NODE && (block.matches('img, iframe, video') || block.querySelector('img, iframe, video'));
+		length += isMedia? 200 : block.textContent.length;
 	}
-	if(paragraphs.length)
+	if(blocks.length)
 	{
-		content.item.snippet = snippet.join('<br>'); // .replaceAll(/(<\/?)iframe/g, '$1not-iframe');
+		let container = document.createElement('div');
+		container.append(...snippet);
+		content.item.snippet = container.innerHTML;
 	}
 	
 	// Mark as new if so
